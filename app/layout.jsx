@@ -1,9 +1,9 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Hedgre — Professional education, built for what’s next.",
+  title: "Hedgre Institute — Career education, labs and credentials",
   description:
-    "Hedgre is an AI-native professional education institution for ambitious technology careers.",
+    "Career education, labs and credentials. Weeknights on theory, Saturdays on the lab bench. Delivered in London, certified in the UK.",
   icons: { icon: "/favicon.svg" },
 };
 
