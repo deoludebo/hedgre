@@ -1,0 +1,5 @@
+node_modules/
+node_modules.interrupted-install/
+.next/
+out/
+.sites-runtime/
