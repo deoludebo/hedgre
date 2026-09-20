@@ -4,3 +4,6 @@ node_modules.interrupted-install/
 out/
 .sites-runtime/
 .next-dev
+
+.vercel
+.env*

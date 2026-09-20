@@ -1,0 +1,9 @@
+node_modules
+node_modules.interrupted-install
+.next
+.next-dev
+out
+.git
+.openai
+.claude
+.env.local
