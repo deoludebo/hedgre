@@ -3,3 +3,4 @@ node_modules.interrupted-install/
 .next/
 out/
 .sites-runtime/
+.next-dev

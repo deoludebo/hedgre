@@ -1,5 +1,47 @@
+import TrackSlider from "./TrackSlider";
+import HeroSlider from "./HeroSlider";
+import { NewsStrip, EventsStrip } from "./HeroStrips";
+
 const ADMISSIONS = "mailto:admissions@hedgre.com";
 const ENTERPRISE = "mailto:hello@hedgre.com?subject=Enterprise%20learning";
+
+const heroSlides = [
+  {
+    image: "/hero/hero-1.jpg", focus: "70% 30%",
+    kicker: "Cybersecurity · Enrolling now",
+    title: ["Looking for", "a Career in Cyber?"],
+    body: "Here is how Hedgre students in London learn defence — weeknights on theory, Saturdays on the lab bench.",
+    cta: "Full story", href: "#apply", note: "Fee on application · instalments",
+  },
+  {
+    image: "/hero/hero-2.jpg", focus: "60% 40%",
+    kicker: "Hedgre Labs",
+    title: ["A working range,", "not a screenshot of one."],
+    body: "Attacker tooling on one side, a defended Windows domain and Wazuh monitoring on the other. You break it, you see it, you fix it.",
+    cta: "Inside the lab", href: "#labs",
+  },
+  {
+    image: "/hero/hero-3.jpg", focus: "65% 35%",
+    kicker: "Hedgre Professional",
+    title: ["Twelve weeks", "to a new role."],
+    body: "Financial crime operations, digital project delivery and operations analytics — short pathways built around the work employers actually review.",
+    cta: "See the pathways", href: "#professional",
+  },
+  {
+    image: "/hero/hero-4.jpg", focus: "50% 40%",
+    kicker: "Hedgre for Enterprise",
+    title: ["Train the team", "you already have."],
+    body: "Closed cohorts of up to 25, delivered on campus or on your site, assessed and credentialed the same way as our open programmes.",
+    cta: "Talk to us", href: "#enterprise",
+  },
+  {
+    image: "/hero/hero-5.jpg", focus: "70% 40%",
+    kicker: "Where this goes",
+    title: ["Many countries.", "One AI tutor."],
+    body: "The same lesson teaches a student in London, Dublin or Lagos — adapted to them, with instructors kept where they matter: the lab bench.",
+    cta: "Our approach", href: "#ambition",
+  },
+];
 
 const news = [
   { tag: "Cyb", title: "Wazuh detections, live", body: "Saturday cohort builds a full alerting pipeline against a compromised domain...", date: "Sat, 03 Oct 2026" },
@@ -9,17 +51,17 @@ const news = [
 ];
 
 const events = [
-  { title: ["Open Lab Evening", "Capture the Flag"], when: "Tue, 06 Oct 2026 / 18:00" },
-  { title: ["Cyber Careers Clinic", "CV and interview review"], when: "Sat, 10 Oct 2026 / 12:00 – 18:00" },
-  { title: ["Employer Showcase", "Blue-team hiring panel"], when: "Wed, 21 Oct 2026 / 17:30" },
+  { title: ["Open Lab Evening", "Capture the Flag"], when: "Tue, 06 Oct 2026 / 18:00", where: "Hedgre Labs, London", price: "Free", image: "/hero/hero-2.jpg", focus: "62% 40%", href: `${ADMISSIONS}?subject=Open%20Lab%20Evening` },
+  { title: ["Cyber Careers Clinic", "CV and interview review"], when: "Sat, 10 Oct 2026 / 12:00 – 18:00", where: "Hedgre Institute, London", price: "Free", image: "/tracks/track-2.jpg", focus: "50% 25%", href: `${ADMISSIONS}?subject=Cyber%20Careers%20Clinic` },
+  { title: ["Employer Showcase", "Blue-team hiring panel"], when: "Wed, 21 Oct 2026 / 17:30", where: "Hedgre Institute, London", price: "Free · registration required", image: "/tracks/track-1.jpg", focus: "60% 35%", href: `${ADMISSIONS}?subject=Employer%20Showcase` },
 ];
 
 const tracks = [
-  { n: "01", name: "Cybersecurity", live: true, body: "Blue-team foundations, network and endpoint defence, SIEM monitoring on Wazuh, Active Directory attack and defence, CTF-style exercises.", cta: "Apply →", href: `${ADMISSIONS}?subject=Cybersecurity%20application` },
-  { n: "02", name: "Artificial Intelligence", body: "Applied machine learning, model evaluation and the practical engineering of AI systems for teams that have to ship them." },
-  { n: "03", name: "Software Engineering", body: "Fundamentals, version control, testing and delivery practice, built around code review rather than tutorial completion." },
-  { n: "04", name: "Cloud", body: "Linux administration, networking, infrastructure provisioning and the operational habits cloud roles are actually hired for." },
-  { n: "05", name: "Data Analytics", body: "SQL, modelling and reporting work taken from real operational datasets, assessed on the analysis rather than the tooling." },
+  { n: "01", name: "Cybersecurity", live: true, image: "/tracks/track-1.jpg", focus: "60% 35%", body: "Blue-team foundations, network and endpoint defence, SIEM monitoring on Wazuh, Active Directory attack and defence, CTF-style exercises.", cta: "Apply →", href: `${ADMISSIONS}?subject=Cybersecurity%20application` },
+  { n: "02", name: "Artificial Intelligence", image: "/tracks/track-2.jpg", focus: "50% 15%", body: "Applied machine learning, model evaluation and the practical engineering of AI systems for teams that have to ship them." },
+  { n: "03", name: "Software Engineering", image: "/tracks/track-3.jpg", focus: "55% 35%", body: "Fundamentals, version control, testing and delivery practice, built around code review rather than tutorial completion." },
+  { n: "04", name: "Cloud", image: "/tracks/track-4.jpg", focus: "50% 30%", body: "Linux administration, networking, infrastructure provisioning and the operational habits cloud roles are actually hired for." },
+  { n: "05", name: "Data Analytics", image: "/tracks/track-5.jpg", focus: "60% 40%", body: "SQL, modelling and reporting work taken from real operational datasets, assessed on the analysis rather than the tooling." },
 ];
 
 const professionalPathways = [
@@ -79,6 +121,76 @@ const family = [
   ["ProctorEdge", "Assessment infrastructure"],
 ];
 
+const menus = [
+  {
+    label: "Training",
+    items: [
+      ["Cybersecurity", "#programs"],
+      ["Artificial Intelligence", "#programs"],
+      ["Software Engineering", "#programs"],
+      ["Cloud", "#programs"],
+      ["Data Analytics", "#programs"],
+      ["Hedgre Professional", "#professional"],
+    ],
+  },
+  {
+    label: "Solutions",
+    items: [
+      ["Corporate bootcamps", "#enterprise"],
+      ["Executive workshops", "#enterprise"],
+      ["Government & public sector", "#enterprise"],
+      ["Talk to us about a cohort", ENTERPRISE],
+    ],
+  },
+  {
+    label: "Our Approach",
+    items: [
+      ["The hybrid model", "#model"],
+      ["Hedgre Labs", "#labs"],
+      ["Credentials & assessment", "#credentials"],
+      ["Where this goes", "#ambition"],
+    ],
+  },
+  {
+    label: "Resources",
+    items: [
+      ["News", "#news"],
+      ["Events", "#events"],
+      ["Download the syllabus", `${ADMISSIONS}?subject=Syllabus%20request`],
+      ["Admissions", "#apply"],
+    ],
+  },
+];
+
+const regions = [
+  ["gb", "UK"],
+  ["ng", "Nigeria"],
+  ["ca", "Canada"],
+];
+
+function Chevron() {
+  return (
+    <svg className="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+  );
+}
+
+function Flag({ code }) {
+  return <img className="flag" src={`/flags/${code}.svg`} width="20" height="20" alt="" />;
+}
+
+function Menu({ label, items, className = "", trigger }) {
+  return (
+    <div className={`menu ${className}`}>
+      <button type="button" className="menu-btn" aria-haspopup="true">{trigger ?? label}<Chevron /></button>
+      <ul className="menu-panel">
+        {items.map(([name, href, code]) => (
+          <li key={name}><a href={href}>{code && <Flag code={code} />}{name}</a></li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function Brand({ sub = true }) {
   return (
     <a className="brand" href="#top" aria-label="Hedgre home">
@@ -95,16 +207,16 @@ export default function Home() {
   return (
     <main id="top">
       <section className="hero">
-        <div className="hero-photo" aria-hidden="true" />
-        <div className="hero-shade" aria-hidden="true" />
-
         <header className="nav">
           <Brand />
           <nav className="nav-links" aria-label="Primary navigation">
-            <a href="#programs">Programmes</a>
-            <a href="#model">Admissions</a>
-            <a href="#labs">Campus</a>
-            <a href="#credentials">Credentials</a>
+            <Menu
+              className="region"
+              label="Region"
+              trigger={<><Flag code="gb" />UK</>}
+              items={regions.map(([code, name]) => [name, "#top", code])}
+            />
+            {menus.map((m) => <Menu key={m.label} label={m.label} items={m.items} />)}
           </nav>
           <div className="nav-tools">
             <a href="#programs" aria-label="Search">
@@ -114,67 +226,10 @@ export default function Home() {
           </div>
         </header>
 
-        <div className="hero-body">
-          <div className="hero-quote">
-            <span className="mark" aria-hidden="true">&ldquo;</span>
-            <div className="hero-copy">
-              <h1>Looking for<br />a Career in Cyber?</h1>
-              <p>Here is how Hedgre students in London learn defence — weeknights on theory, Saturdays on the lab bench.</p>
-              <div className="hero-actions">
-                <a className="btn-outline" href="#apply">
-                  Full story
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M8 4l8 8-8 8" /></svg>
-                </a>
-                <span className="hero-note">Fee on application · instalments</span>
-              </div>
-            </div>
-          </div>
-          <div className="hero-rail" aria-hidden="true">
-            <a href="#programs">
-              <svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 5l7 7H5l7-7z" fill="currentColor" /></svg>
-            </a>
-            <i /><i /><i /><i />
-          </div>
-        </div>
+        <HeroSlider slides={heroSlides} />
 
-        <div className="news">
-          <div className="strip-tab">
-            <span className="vertical">News</span>
-            <small>1 / 8</small>
-          </div>
-          <div className="news-grid">
-            {news.map((item) => (
-              <article className="news-item" key={item.title}>
-                <span className="vertical">{item.tag} &rsquo;</span>
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                  <time>{item.date}</time>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-
-        <div className="events">
-          <div className="events-tab"><span className="vertical">Events</span></div>
-          <div className="events-grid">
-            {events.map((ev, i) => (
-              <div className="event" key={ev.when}>
-                <span className="event-photo" aria-hidden="true" />
-                <div className="event-body">
-                  <h3>{ev.title[0]}<br />{ev.title[1]}</h3>
-                  <time>{ev.when}</time>
-                </div>
-                {i === events.length - 1 && (
-                  <a href="#apply" className="event-collapse" aria-label="Collapse events">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 15l7-7 7 7" /></svg>
-                  </a>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
+        <NewsStrip items={news} />
+        <EventsStrip items={events} />
       </section>
 
       <section id="programs" className="wrap section" style={{ paddingBottom: 20 }}>
@@ -185,24 +240,14 @@ export default function Home() {
           </div>
           <p>Every track follows the same structure: asynchronous theory, weekend practical labs, invigilated assessment, credential. We open a track only when the lab environment behind it is real.</p>
         </div>
-        <div className="tracks">
-          {tracks.map((t) => (
-            <article className="track" key={t.n}>
-              <div className="track-top">
-                <span className="label">Track {t.n}</span>
-                <span className={`pill ${t.live ? "live" : ""}`}>{t.live ? "Enrolling" : "Next intake"}</span>
-              </div>
-              <h3>{t.name}</h3>
-              <p>{t.body}</p>
-              <a className="caps-link" href={t.href ?? `${ADMISSIONS}?subject=${encodeURIComponent(`${t.name} waitlist`)}`}>{t.cta ?? "Join the waitlist →"}</a>
-            </article>
-          ))}
-          <article className="track aside">
+        <TrackSlider tracks={tracks} admissions={ADMISSIONS} />
+        <aside className="placement">
+          <div>
             <h3>Not sure which track fits the role you want?</h3>
             <p>Book a fifteen-minute placement call with an instructor.</p>
-            <a className="caps-link" href={`${ADMISSIONS}?subject=Placement%20call`}>Book a call →</a>
-          </article>
-        </div>
+          </div>
+          <a className="caps-link" href={`${ADMISSIONS}?subject=Placement%20call`}>Book a call →</a>
+        </aside>
       </section>
 
       <section id="model" className="wrap section model">
@@ -299,7 +344,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap section ambition">
+      <section id="ambition" className="wrap section ambition">
         <div className="two-col">
           <div>
             <span className="eyebrow">Where this goes</span>

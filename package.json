@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "cross-env NEXT_DIST_DIR=.next-dev next dev",
     "build": "next build",
     "start": "next start"
   },
@@ -15,6 +15,7 @@
   "devDependencies": {
     "@types/node": "20.17.6",
     "@types/react": "19.3.0",
+    "cross-env": "^10.1.0",
     "typescript": "5.8.2"
   }
 }
