@@ -122,8 +122,8 @@ const stack = [
 
 const ledger = [
   ["Assessment", "ProctorEdge Assess", "Tests, practical assessments, remote invigilation, grading and verification."],
-  ["Certification", "Hulkpage UK Limited", "UK-registered issuing entity for Hedgre certificates."],
-  ["Instruction", "Hedgre Institute", "Curriculum, instructors, labs and career support."],
+  ["Certification", "HulkPage Limited", "UK-registered issuing entity for Hedgre certificates."],
+  ["Instruction", "Hedgre Institute London", "Curriculum, instructors, labs and career support."],
 ];
 
 const offers = [
@@ -133,7 +133,7 @@ const offers = [
 ];
 
 const family = [
-  ["Hedgre Institute", "Programmes & cohorts"],
+  ["Hedgre Institute London", "Programmes & cohorts"],
   ["Hedgre Labs", "Practical environment"],
   ["Hedgre Professional", "Short-form upskilling"],
   ["Hedgre for Enterprise", "Organisations"],
@@ -217,7 +217,7 @@ function Brand({ sub = true }) {
       <span className="brand-mark"><img src="/hedgre-logo.png" alt="" /></span>
       <span className="brand-text">
         <span className="brand-name">Hedgre</span>
-        {sub && <span className="brand-sub">Institute</span>}
+        {sub && <span className="brand-sub">Institute London</span>}
       </span>
     </a>
   );
@@ -357,7 +357,7 @@ export default function Home() {
           <div>
             <span className="eyebrow">Credentials</span>
             <h2 className="display">Assessed on infrastructure built for examinations.</h2>
-            <p className="lede">Hedgre certificates are issued in the United Kingdom by Hulkpage UK Limited, a UK-registered company, so a UK employer is contracting with a UK counterparty and hiring against a credential they can check.</p>
+            <p className="lede">Hedgre certificates are issued in the United Kingdom by HulkPage Limited, a UK-registered company, so a UK employer is contracting with a UK counterparty and hiring against a credential they can check.</p>
             <p className="lede">Hedgre does not build assessment technology. Every test, practical and grade runs on ProctorEdge Assess — the invigilation and credentialing platform used for high-stakes examinations — so what the certificate records is verified work, not attendance.</p>
           </div>
           <div className="ledger">
@@ -419,7 +419,7 @@ export default function Home() {
         <div className="wrap footer-grid">
           <div className="footer-brand">
             <Brand sub={false} />
-            <p>Career education, labs and credentials. Delivered online, in Abuja and in Lagos, certified in the United Kingdom by Hulkpage UK Limited.</p>
+            <p>Career education, labs and credentials. Delivered online, in Abuja and in Lagos, certified in the United Kingdom by HulkPage Limited.</p>
           </div>
           <div className="footer-col">
             <span className="label">Programmes</span>
@@ -443,7 +443,7 @@ export default function Home() {
         <div className="wrap footer-legal">
           <div>
             <span>© 2026 Hedgre. Assessment infrastructure by ProctorEdge.</span>
-            <span>Hedgre is a trading name of Hulkpage UK Limited, registered in England and Wales.</span>
+            <span>Hedgre is a trading name of HulkPage Limited, registered in England and Wales.</span>
           </div>
         </div>
       </footer>
