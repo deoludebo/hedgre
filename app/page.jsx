@@ -23,7 +23,7 @@ const heroSlides = [
   {
     image: "/hero/hero-3.jpg", focus: "65% 35%",
     kicker: "Hedgre Professional",
-    title: ["Twelve weeks", "to a new role."],
+    title: ["Twelve weeks of", "practical training."],
     body: "Financial crime operations, digital project delivery and operations analytics — short pathways built around the work employers actually review.",
     cta: "See the pathways", href: "#professional",
   },
@@ -375,7 +375,7 @@ export default function Home() {
               <span className="eyebrow on-forest">Hedgre for Enterprise</span>
               <h2 className="display">Train the team you already have.</h2>
             </div>
-            <p>The cybersecurity model was proven with public-sector IT staff. The same delivery runs as a closed programme for your department or team, scheduled around your operations.</p>
+            <p>Our cybersecurity training combines guided theory, hands-on labs and proctored assessment. It also runs as a closed programme for your department or team, scheduled around your operations.</p>
           </div>
           <div className="offers">
             {offers.map(([title, body]) => (
