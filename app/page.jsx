@@ -8,10 +8,10 @@ const ENTERPRISE = "mailto:hello@hedgre.com?subject=Enterprise%20learning";
 const heroSlides = [
   {
     image: "/hero/hero-1.jpg", focus: "70% 30%",
-    kicker: "Cybersecurity · Enrolling now",
+    kicker: "Cybersecurity · January batch open",
     title: ["Looking for", "a Career in Cyber?"],
-    body: "Here is how Hedgre students in London learn defence — weeknights on theory, Saturdays on the lab bench.",
-    cta: "Full story", href: "#apply", note: "Fee on application · instalments",
+    body: "Classes start on Monday 25 January 2027. Theory on weeknights, labs at weekends: online, in Abuja or in Lagos.",
+    cta: "Fees and dates", href: "#fees", note: "₦390,000 in Nigeria · £400 in the UK",
   },
   {
     image: "/hero/hero-2.jpg", focus: "60% 40%",
@@ -31,7 +31,7 @@ const heroSlides = [
     image: "/hero/hero-4.jpg", focus: "50% 40%",
     kicker: "Hedgre for Enterprise",
     title: ["Train the team", "you already have."],
-    body: "Closed cohorts of up to 25, delivered on campus or on your site, assessed and credentialed the same way as our open programmes.",
+    body: "Closed cohorts of up to 25, delivered online, at our labs or on your site, assessed and credentialed the same way as our open programmes.",
     cta: "Talk to us", href: "#enterprise",
   },
   {
@@ -44,16 +44,35 @@ const heroSlides = [
 ];
 
 const news = [
-  { tag: "Cyb", title: "Wazuh detections, live", body: "Saturday cohort builds a full alerting pipeline against a compromised domain...", date: "Sat, 03 Oct 2026" },
-  { tag: "Lab", title: "The range doubles in size", body: "Two new segments join the lab so teams can attack and defend at the same time...", date: "Fri, 25 Sep 2026" },
-  { tag: "Cer", title: "UK-issued certificates", body: "Hulkpage UK Limited becomes the issuing entity for every Hedgre credential...", date: "Mon, 14 Sep 2026" },
-  { tag: "Ent", title: "A closed public-sector cohort", body: "Twenty-five council IT staff start the twelve-week defence programme in November...", date: "Tue, 08 Sep 2026" },
+  { tag: "Cyb", title: "January batch is open", body: "Twelve teaching weeks of practical cyber defence. Classes start on Monday 25 January 2027.", date: "Apply by 20 January 2027", href: "#fees" },
+  { tag: "Lab", title: "Labs online, in Abuja and in Lagos", body: "Join the weekend labs from home, or work through them in person in Abuja or Lagos.", date: "From January 2027", href: "#labs" },
+  { tag: "Fee", title: "Fees for every region", body: "₦390,000 in Nigeria and £400 in the UK for the January batch, with prices for other countries.", date: "Until 20 January 2027", href: "#fees" },
+  { tag: "Ldn", title: "London labs are coming", body: "In-person labs in London are planned for 2027. UK students can join online from January.", date: "Planned for 2027", href: "#fees" },
 ];
 
 const events = [
-  { title: ["Open Lab Evening", "Capture the Flag"], when: "Tue, 06 Oct 2026 / 18:00", where: "Hedgre Labs, London", price: "Free", image: "/hero/hero-2.jpg", focus: "62% 40%", href: `${ADMISSIONS}?subject=Open%20Lab%20Evening` },
-  { title: ["Cyber Careers Clinic", "CV and interview review"], when: "Sat, 10 Oct 2026 / 12:00 – 18:00", where: "Hedgre Institute, London", price: "Free", image: "/tracks/track-2.jpg", focus: "50% 25%", href: `${ADMISSIONS}?subject=Cyber%20Careers%20Clinic` },
-  { title: ["Employer Showcase", "Blue-team hiring panel"], when: "Wed, 21 Oct 2026 / 17:30", where: "Hedgre Institute, London", price: "Free · registration required", image: "/tracks/track-1.jpg", focus: "60% 35%", href: `${ADMISSIONS}?subject=Employer%20Showcase` },
+  { title: ["Information Session", "Meet the team, ask questions"], when: "Sat, 09 Jan 2027", where: "Online", price: "Free", image: "/tracks/track-2.jpg", focus: "50% 25%", href: `${ADMISSIONS}?subject=Information%20session%209%20January` },
+  { title: ["Cybersecurity", "January batch starts"], when: "Mon, 25 Jan 2027", where: "Online, Abuja and Lagos", price: "₦390,000 in Nigeria · £400 in the UK", image: "/hero/hero-2.jpg", focus: "62% 40%", href: `${ADMISSIONS}?subject=Cybersecurity%20application%20January%202027` },
+  { title: ["Three-day Masterclass", "Register your interest"], when: "Thu, 25 – Sat, 27 Feb 2027", where: "Location confirmed on registration", price: "₦100,000 in Nigeria · £95 in the UK", image: "/tracks/track-1.jpg", focus: "60% 35%", href: `${ADMISSIONS}?subject=Three-day%20masterclass` },
+];
+
+// Prices depend on where the student lives. January 2027 batch only.
+const fees = [
+  ["Nigeria", "₦390,000", "40% off the ₦650,000 standard fee."],
+  ["Rest of Africa", "$300", "January 2027 price."],
+  ["United Kingdom", "£400", "January 2027 price."],
+  ["Eurozone", "€475", "January 2027 price."],
+  ["US, Canada and other countries", "$500", "January 2027 price."],
+];
+
+const batchDates = [
+  ["Online information session", "Sat 9 January"],
+  ["Applications close", "Wed 20 January"],
+  ["Entry assessment completed by", "Fri 22 January"],
+  ["Online orientation", "Sat 23 January"],
+  ["Classes start", "Mon 25 January"],
+  ["Easter break", "22 – 29 March"],
+  ["Classes end", "Fri 23 April"],
 ];
 
 const tracks = [
@@ -90,7 +109,7 @@ const professionalPathways = [
 
 const steps = [
   { n: "01", title: "Theory, asynchronously", body: "Structured lessons, recorded demonstrations and reading you work through around a full-time job. Nothing in the lab session is spent on slides." },
-  { n: "02", title: "Weekend labs on campus", body: "Live instructor sessions, guided simulations, incident exercises and CTF-style challenges run against the Hedgre lab environment." },
+  { n: "02", title: "Weekend labs, online or in person", body: "Join online, or in person in Abuja or Lagos. Live instructor sessions, guided simulations, incident exercises and CTF-style challenges run against the Hedgre lab environment." },
   { n: "03", title: "Assessment and credential", body: "Written tests and practical assessments are delivered, proctored, graded and verified on ProctorEdge Assess. The credential records what you did, not attendance." },
 ];
 
@@ -108,7 +127,7 @@ const ledger = [
 ];
 
 const offers = [
-  ["Corporate bootcamps", "Closed cohorts of up to 25, delivered on campus or on your site, assessed and credentialed the same way."],
+  ["Corporate bootcamps", "Closed cohorts of up to 25, delivered online, at our labs or on your site, assessed and credentialed the same way."],
   ["Executive workshops", "One and two-day sessions for leadership on security posture, risk and what to ask your own technical teams."],
   ["Government & public sector", "Written for UK procurement, with attendance, assessment records and verifiable credentials per participant. Apprenticeship-levy and framework routes on request."],
 ];
@@ -131,6 +150,7 @@ const menus = [
       ["Cloud", "#programs"],
       ["Data Analytics", "#programs"],
       ["Hedgre Professional", "#professional"],
+      ["Fees and dates", "#fees"],
     ],
   },
   {
@@ -214,7 +234,7 @@ export default function Home() {
               className="region"
               label="Region"
               trigger={<><Flag code="gb" />UK</>}
-              items={regions.map(([code, name]) => [name, "#top", code])}
+              items={regions.map(([code, name]) => [name, "#fees", code])}
             />
             {menus.map((m) => <Menu key={m.label} label={m.label} items={m.items} />)}
           </nav>
@@ -228,7 +248,7 @@ export default function Home() {
 
         <HeroSlider slides={heroSlides} />
 
-        <NewsStrip items={news} />
+        <NewsStrip items={news} total={news.length} />
         <EventsStrip items={events} />
       </section>
 
@@ -261,6 +281,28 @@ export default function Home() {
               <p>{s.body}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section id="fees" className="wrap section">
+        <div className="two-col">
+          <div>
+            <span className="eyebrow">Cybersecurity · January 2027</span>
+            <h2 className="display">Fees and dates.</h2>
+            <p className="lede">The Cybersecurity Career Transition Programme runs for twelve teaching weeks, plus a break at Easter. Labs are online, in Abuja and in Lagos. London labs are planned for 2027.</p>
+            <p className="lede">You need basic digital skills, and you take a short entry assessment before you join. No cybersecurity experience is required.</p>
+            <div className="family" style={{ marginTop: 32 }}>
+              {batchDates.map(([name, date]) => (
+                <div key={name}><b>{name}</b><span>{date}</span></div>
+              ))}
+            </div>
+          </div>
+          <div className="ledger">
+            {fees.map(([label, price, note]) => (
+              <div key={label}><span className="label">{label}</span><b>{price}</b><p>{note}</p></div>
+            ))}
+            <div><p>Your fee depends on where you live, not your nationality. These prices are for the January 2027 batch and end on 20 January 2027.</p></div>
+          </div>
         </div>
       </section>
 
@@ -363,8 +405,8 @@ export default function Home() {
       <section id="apply" className="apply">
         <div className="wrap">
           <div className="apply-copy">
-            <h2>The next cybersecurity batch takes 25 students.</h2>
-            <p>Applications are reviewed on a rolling basis. Tell us where you are now and which role you are aiming at.</p>
+            <h2>The next cybersecurity batch starts on 25 January 2027.</h2>
+            <p>Apply by 20 January. Applications are reviewed as they arrive. Tell us where you are now and which role you are aiming at.</p>
           </div>
           <div className="apply-actions">
             <a className="btn-dark" href={`${ADMISSIONS}?subject=Cybersecurity%20application`}>Start an application</a>
@@ -377,7 +419,7 @@ export default function Home() {
         <div className="wrap footer-grid">
           <div className="footer-brand">
             <Brand sub={false} />
-            <p>Career education, labs and credentials. Delivered in London, certified in the United Kingdom by Hulkpage UK Limited.</p>
+            <p>Career education, labs and credentials. Delivered online, in Abuja and in Lagos, certified in the United Kingdom by Hulkpage UK Limited.</p>
           </div>
           <div className="footer-col">
             <span className="label">Programmes</span>
