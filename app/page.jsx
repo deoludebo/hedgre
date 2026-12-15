@@ -65,6 +65,14 @@ const fees = [
   ["US, Canada and other countries", "$500", "January 2027 price."],
 ];
 
+// Nigeria only. Each payment includes a 1% instalment fee.
+const instalments = [
+  ["First payment · by 20 January", "₦151,500"],
+  ["Second payment · by 20 February", "₦121,200"],
+  ["Third payment · by 20 March", "₦121,200"],
+  ["Total", "₦393,900"],
+];
+
 const batchDates = [
   ["Online information session", "Sat 9 January"],
   ["Applications close", "Wed 20 January"],
@@ -294,6 +302,12 @@ export default function Home() {
             <div className="family" style={{ marginTop: 32 }}>
               {batchDates.map(([name, date]) => (
                 <div key={name}><b>{name}</b><span>{date}</span></div>
+              ))}
+            </div>
+            <p className="lede" style={{ marginTop: 40 }}>Living in Nigeria? Pay ₦390,000 in full, or in three instalments. Each instalment includes a 1% fee, and the first secures the January price.</p>
+            <div className="family" style={{ marginTop: 24 }}>
+              {instalments.map(([name, amount]) => (
+                <div key={name}><b>{name}</b><span>{amount}</span></div>
               ))}
             </div>
           </div>
